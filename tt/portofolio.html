@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Yesserkougnouba Ivan COULIBALY</title>
+    
+    <!-- Polices Google (Modern & Professional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Vue.js 3 via CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+        :root {
+            /* Palette de couleurs : Professionnelle, Tech & Écologique (reflet Clean Cooking) */
+            --primary-color: #2c3e50;    /* Bleu nuit - Autorité */
+            --accent-color: #27ae60;     /* Vert - Action/Croissance */
+            --bg-light: #f8f9fa;         /* Fond clair */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* Container utilitaire */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Menu Mobile Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(39, 174, 96, 0.8)), url('https://picsum.photos/seed/tech/1920/1080');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* --- Sections Générales --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 50px;
+        }
+
+        /* --- About & Soft Skills (Marketing Focus) --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 400px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: #e8f5e9;
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- Compétences Tech --- */
+        .skills-section {
+            background: var(--white);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--accent-color);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- Expérience (Timeline) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #ddd;
+            top: 0;
+            bottom: 0;
+            left: 20px; /* Aligned left for mobile-first simplicity */
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: auto;
+            left: 12px;
+            background-color: var(--white);
+            border: 4px solid var(--accent-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            margin-left: 10px;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- Projets --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+
+        .project-img {
+            height: 200px;
+            background-color: #ddd;
+            overflow: hidden;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* --- Formulaire Contact (Simulation Node/Postgres) --- */
+        .contact-section {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .contact-section .section-title, 
+        .contact-section .section-subtitle,
+        .contact-section h3 {
+            color: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info div {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .feedback-msg {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for this example */
+            .menu-toggle { display: block; color: var(--primary-color); }
+            
+            .hero-content h1 { font-size: 2rem; }
+            
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img {
+                text-align: center;
+            }
+            
+            .timeline::after { left: 20px; }
+            .timeline-item { padding-left: 50px; padding-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Ivan.Dev</div>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">Profil</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="accueil" class="hero">
+        <div class="container hero-content">
+            <h1>Yesserkougnouba Ivan COULIBALY</h1>
+            <h2>Développeur Fullstack & Passionné de Marketing Digital</h2>
+            <p>
+                Je conçois des expériences web performantes qui allient technique pointue et stratégie utilisateur. 
+                De la base de données PostgreSQL à l'interface Vue.js, je transforme vos données en levier de croissance.
+            </p>
+            <a href="#projets" class="btn">Voir mes projets</a>
+            <a href="#contact" class="btn btn-outline">Me contacter</a>
+        </div>
+    </header>
+
+    <!-- À Propos & Soft Skills -->
+    <section id="apropos">
+        <div class="container">
+            <h2 class="section-title">Mon Profil</h2>
+            <p class="section-subtitle">Une approche technique au service des objectifs business</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Plus qu'un développeur, un partenaire digital</h3>
+                    <p style="margin-top: 15px;">
+                        Titulaire d'une Licence en Développement d'Application et fort d'une expérience en gestion de projet communautaire (AVSI), je comprends les enjeux derrière le code.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Mon approche combine <strong>rigueur technique</strong> (Méthode MERISE, Agile) et <strong>vision marketing</strong>. Je ne me contente pas de créer des sites, je bâtis des outils qui réduisent les coûts, améliorent la conversion (UX/UI) et permettent une prise de décision basée sur la donnée (SQL).
+                    </p>
+                    
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fas fa-check-circle"></i> Marketing de contenu</span>
+                        <span class="tag"><i class="fas fa-check-circle"></i> Analyse de données</span>
+                        <span class="tag"><i class="fas fa-check-circle"></i> UX/UI Design</span>
+                        <span class="tag"><i class="fas fa-check-circle"></i> Gestion Agile</span>
+                    </div>
+                </div>
+                <div class="about-img">
+                    <!-- Image de placeholder aléatoire mais stable -->
+                    <img src="https://picsum.photos/seed/ivanprofile/400/400" alt="Ivan Coulibaly">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences Techniques -->
+    <section id="competences" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Compétences Techniques</h2>
+            <p class="section-subtitle">La stack technologique pour des solutions robustes</p>
+
+            <div class="skills-container">
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <h3>Développement Frontend</h3>
+                    <p>Vue.js, Javascript, HTML5, CSS3. Création d'interfaces réactives et optimisées pour le référencement naturel (SEO).</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-server"></i>
+                    <h3>Backend & Architecture</h3>
+                    <p>Node.js, PHP, Python. Conception de systèmes d'information robustes suivant la méthodologie MERISE.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Gestion de Données</h3>
+                    <p>PostgreSQL, SQLite, SQL. Modélisation de données pour un reporting précis et une prise de décision éclairée.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Multi-plateforme</h3>
+                    <p>Dart, Flutter. Développement d'applications mobiles pour toucher les utilisateurs sur tous les terminaux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expériences -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Parcours Professionnel</h2>
+            <p class="section-subtitle">De la gestion de terrain au développement logiciel</p>
+
+            <div class="timeline">
+                <div class="timeline-item" v-for="(job, index) in experiences" :key="index">
+                    <div class="timeline-content">
+                        <span class="date">{{ job.date }}</span>
+                        <h3>{{ job.title }}</h3>
+                        <h4>{{ job.company }}</h4>
+                        <ul style="margin-top: 10px; padding-left: 20px; list-style-type: disc;">
+                            <li v-for="task in job.tasks">{{ task }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Notables -->
+    <section id="projets" style="background-color: var(--white);">
+        <div class="container">
+            <h2 class="section-title">Projets Notables</h2>
+            <p class="section-subtitle">Des solutions concrètes pour des problèmes réels</p>
+
+            <div class="projects-grid">
+                <div class="project-card" v-for="(project, index) in projects" :key="index">
+                    <div class="project-img">
+                        <img :src="project.image" :alt="project.title">
+                    </div>
+                    <div class="project-info">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.description }}</p>
+                        <div class="tech-stack">
+                            <span v-for="tech in project.tech"><i class="fas fa-code"></i> {{ tech }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Formulaire Projet -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Démarrons un projet</h2>
+            <p class="section-subtitle">Vous avez une idée ? Utilisons la technologie pour la réaliser.</p>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    <p style="margin-bottom: 30px; opacity: 0.9;">
+                        Je suis disponible pour des missions en développement web, UI/UX Design ou conseil digital.
+                    </p>
+                    <div><i class="fas fa-envelope"></i> Ivan.coulibaly98@gmail.com</div>
+                    <div><i class="fas fa-phone"></i> 07 02 55 47 54</div>
+                    <div><i class="fas fa-map-marker-alt"></i> Abidjan, Côte d'Ivoire</div>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="#" style="color:white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color:white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-github"></i></a>
+                        <a href="#" style="color:white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Parlez-moi de votre projet</h3>
+                    <form @submit.prevent="submitProject">
+                        <div class="form-group">
+                            <input type="text" v-model="form.name" class="form-control" placeholder="Votre Nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" v-model="form.email" class="form-control" placeholder="Votre Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select v-model="form.type" class="form-control">
+                                <option value="" disabled selected>Type de projet</option>
+                                <option value="site-web">Site Web / Landing Page</option>
+                                <option value="app-web">Application Web</option>
+                                <option value="design">UI/UX Design</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea v-model="form.message" class="form-control" placeholder="Détails du projet..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="border: none; width: 100%;" :disabled="isLoading">
+                            <span v-if="!isLoading">Envoyer le message</span>
+                            <span v-else><i class="fas fa-spinner fa-spin"></i> Envoi en cours...</span>
+                        </button>
+                    </form>
+
+                    <!-- Feedback Visuel -->
+                    <div v-if="formStatus" class="feedback-msg" :class="formStatus.type">
+                        {{ formStatus.message }}
+                    </div>
+                    
+                    <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.7; text-align: center;">
+                        <i class="fas fa-info-circle"></i> 
+                        Backend simulé : Les données sont prêtes pour l'intégration Node.js/PostgreSQL.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Yesserkougnouba Ivan COULIBALY. Tous droits réservés.</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+    const { createApp } = Vue;
+
+    createApp({
+        data() {
+            return {
+                // Données du CV intégrées
+                experiences: [
+                    {
+                        date: "Mai. 2024 – Sept. 2025",
+                        title: "Agent communautaire – projet CLEAN COOKING",
+                        company: "AVSI-COTE D’IVOIRE – Boundiali",
+                        tasks: [
+                            "Sensibilisation et distribution réduisant de 15 % les émissions de gaz.",
+                            "Collecte et suivi des données environnementales pour l'analyse d'impact.",
+                            "Formation des bénéficiaires (Soft skills & Communication)."
+                        ]
+                    },
+                    {
+                        date: "Oct. 2023 - Mars. 2024",
+                        title: "Développeur Junior",
+                        company: "EISIEM – Abidjan",
+                        tasks: [
+                            "Conception de système d'information (Méthodologie MERISE).",
+                            "Conception d'interface logiciel et base de données.",
+                            "Développement frontend et intégration."
+                        ]
+                    }
+                ],
+                projects: [
+                    {
+                        title: "App Gestion de Stocks",
+                        description: "Solution académique pour le suivi des inventaires en temps réel, réduisant les erreurs de gestion et optimisant les coûts logistiques.",
+                        image: "https://picsum.photos/seed/stock/400/250",
+                        tech: ["Javascript", "SQL", "UX Design"]
+                    },
+                    {
+                        title: "Système de Réservation en ligne",
+                        description: "Projet personnel complet avec gestion de base de données pour la réservation de tickets de transport. Interface fluide et paiement intégré.",
+                        image: "https://picsum.photos/seed/bus/400/250",
+                        tech: ["Vue.js", "PostgreSQL", "API Rest"]
+                    }
+                ],
+                // État du formulaire
+                form: {
+                    name: '',
+                    email: '',
+                    type: '',
+                    message: ''
+                },
+                isLoading: false,
+                formStatus: null
+            }
+        },
+        methods: {
+            submitProject() {
+                this.isLoading = true;
+                this.formStatus = null;
+
+                /* 
+                   NOTE TECHNIQUE : 
+                   Comme demandé, ce portfolio est conçu pour fonctionner avec Node.js et PostgreSQL.
+                   Dans un environnement de production réel, vous remplaceriez le bloc 'setTimeout' ci-dessous
+                   par un appel fetch/axios vers votre API Node.js.
+                   
+                   Exemple de code réel :
+                   
+                   fetch('/api/projects', {
+                       method: 'POST',
+                       headers: { 'Content-Type': 'application/json' },
+                       body: JSON.stringify(this.form)
+                   })
+                   .then(response => response.json())
+                   .then(data => { ... })
+                */
+
+                // Simulation de l'appel API (Délai réseau simulé)
+                setTimeout(() => {
+                    console.log("Données prêtes pour PostgreSQL :", JSON.stringify(this.form));
+                    
+                    this.isLoading = false;
+                    this.formStatus = {
+                        type: 'success',
+                        message: 'Merci ! Votre demande de projet a bien été reçue.'
+                    };
+                    
+                    // Réinitialiser le formulaire
+                    this.form = { name: '', email: '', type: '', message: '' };
+                }, 1500);
+            }
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>
